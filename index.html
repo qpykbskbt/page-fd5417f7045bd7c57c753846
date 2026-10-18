@@ -1,0 +1,268 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>快猴 - 网络传输与连接管理说明书</title><meta name="description" content="快猴提供冷静克制的网络连接管理与传输配置说明。本文档包含系统拓扑、接入规格、使用指引与常见问题。"><meta name="keywords" content="快猴, 网络传输, 连接管理, 协议配置, 节点状态"><meta name="robots" content="index,follow"><link rel="canonical" href="https://p-b29aeae88f.yktmz.cn/"><meta property="og:type" content="website"><meta property="og:title" content="快猴 - 网络传输与连接管理说明书"><meta property="og:description" content="快猴提供冷静克制的网络连接管理与传输配置说明。本文档包含系统拓扑、接入规格、使用指引与常见问题。"><meta property="og:url" content="https://p-b29aeae88f.yktmz.cn/"><meta property="og:site_name" content="快猴"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://p-b29aeae88f.yktmz.cn/", "name": "快猴 - 网络传输与连接管理说明书", "description": "快猴提供冷静克制的网络连接管理与传输配置说明。本文档包含系统拓扑、接入规格、使用指引与常见问题。", "inLanguage": "zh-CN"}</script><meta name="publisher-task" content="fd5417f7045bd7c57c753846:dba23fc1a085eacca38d5077df9d762fe20f1913b3a0ca864c7addc44394fde6:8f767a9ff1735aade57b"></head><body id="top"><style>
+:root {--bg-color: #0b0d0f;--panel-bg: #13171a;--border-color: #262e33;--text-main: #e1e7ec;--text-muted: #8c9ba5;--accent: #00ff66;--accent-dim: rgba(0, 255, 102, 0.1);--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif}
+
+* {box-sizing: border-box;margin: 0;padding: 0}
+
+body {background-color: var(--bg-color);color: var(--text-main);font-family: var(--font-sans);line-height: 1.6;padding: 0;overflow-x: hidden}
+
+header {border-bottom: 1px solid var(--border-color);padding: 1rem 2rem;display: flex;justify-content: space-between;align-items: center;background: var(--bg-color);position: sticky;top: 0;z-index: 100}
+
+.logo {font-family: var(--font-mono);font-size: 1.25rem;font-weight: 700;color: var(--accent);letter-spacing: -0.05em;text-decoration: none}
+
+nav a {color: var(--text-muted);text-decoration: none;font-size: 0.875rem;margin-left: 2rem;font-family: var(--font-mono);transition: color 0.2s}
+
+nav a:hover {color: var(--accent)}
+
+main {max-width: 1400px;margin: 0 auto;padding: 4rem 2rem}
+
+.hero {display: grid;grid-template-columns: 1.2fr 0.8fr;gap: 4rem;align-items: start;margin-bottom: 6rem;padding-bottom: 6rem;border-bottom: 1px solid var(--border-color)}
+
+@media (max-width: 968px) {
+  .hero {grid-template-columns: 1fr;gap: 2rem}
+}
+
+.hero-content h1 {font-size: 3.5rem;font-weight: 800;letter-spacing: -0.03em;line-height: 1.1;margin-bottom: 1.5rem;color: #fff}
+
+.hero-content h1 span {color: var(--accent)}
+
+.hero-content p {font-size: 1.125rem;color: var(--text-muted);margin-bottom: 2rem;max-width: 600px}
+
+.hero-panel {background-color: var(--panel-bg);border: 1px solid var(--border-color);padding: 2rem;font-family: var(--font-mono)}
+
+.panel-header {font-size: 0.75rem;text-transform: uppercase;color: var(--text-muted);letter-spacing: 0.1em;margin-bottom: 1.5rem;display: flex;justify-content: space-between;align-items: center}
+
+.status-dot {width: 8px;height: 8px;background-color: var(--accent);border-radius: 50%;box-shadow: 0 0 10px var(--accent)}
+
+.metrics-grid {display: grid;grid-template-columns: 1fr 1fr;gap: 1.5rem;margin-bottom: 1.5rem}
+
+.metric-item {border-left: 2px solid var(--accent);padding-left: 1rem}
+
+.metric-value {font-size: 1.5rem;font-weight: bold;color: #fff}
+
+.metric-label {font-size: 0.75rem;color: var(--text-muted)}
+
+.panel-footer {font-size: 0.875rem;color: var(--text-muted);border-top: 1px solid var(--border-color);padding-top: 1rem}
+
+section {margin-bottom: 6rem}
+
+.section-title {font-family: var(--font-mono);font-size: 0.875rem;text-transform: uppercase;letter-spacing: 0.15em;color: var(--accent);margin-bottom: 1rem}
+
+.section-heading {font-size: 2.25rem;font-weight: 700;letter-spacing: -0.02em;margin-bottom: 3rem;color: #fff}
+
+.plans-container {overflow-x: auto}
+
+.plans-table {width: 100%;border-collapse: collapse;font-family: var(--font-mono);text-align: left}
+
+.plans-table th,
+.plans-table td {padding: 1.5rem;border-bottom: 1px solid var(--border-color)}
+
+.plans-table th {background-color: var(--panel-bg);color: var(--text-muted);font-size: 0.875rem;text-transform: uppercase;letter-spacing: 0.05em}
+
+.plans-table td {color: var(--text-main);background: rgba(19, 23, 26, 0.4)}
+
+.plans-table tr.featured td {background: var(--panel-bg);border-top: 2px solid var(--accent);border-bottom: 2px solid var(--accent)}
+
+.plan-name {font-size: 1.25rem;font-weight: bold;color: #fff}
+
+.plan-price {font-size: 1.5rem;color: var(--accent);font-weight: bold}
+
+.plan-subprice {font-size: 0.75rem;color: var(--text-muted);margin-top: 0.25rem}
+
+.features-list {list-style: none;font-size: 0.875rem}
+
+.features-list li {margin-bottom: 0.5rem;color: var(--text-muted)}
+
+.features-list li::before {content: "— ";color: var(--accent)}
+
+.guide-grid {display: grid;grid-template-columns: repeat(3, 1fr);gap: 2rem}
+
+@media (max-width: 968px) {
+  .guide-grid {grid-template-columns: 1fr}
+}
+
+.guide-card {padding: 2.5rem;background-color: var(--panel-bg);border: 1px solid var(--border-color)}
+
+.guide-step {font-family: var(--font-mono);font-size: 0.75rem;color: var(--accent);margin-bottom: 1rem}
+
+.guide-card h3 {font-size: 1.25rem;margin-bottom: 1rem;color: #fff}
+
+.guide-card p {color: var(--text-muted);font-size: 0.95rem}
+
+.faq-grid {display: grid;grid-template-columns: 1fr 1fr;gap: 3rem}
+
+@media (max-width: 968px) {
+  .faq-grid {grid-template-columns: 1fr}
+}
+
+.faq-item {border-bottom: 1px solid var(--border-color);padding-bottom: 2rem;margin-bottom: 2rem}
+
+.faq-question {font-family: var(--font-mono);font-size: 1.125rem;font-weight: 600;color: #fff;margin-bottom: 0.75rem}
+
+.faq-question::before {content: "Q. ";color: var(--accent)}
+
+.faq-answer {color: var(--text-muted);font-size: 0.95rem;padding-left: 1.5rem}
+
+footer {border-top: 1px solid var(--border-color);padding: 3rem 2rem;text-align: center;font-family: var(--font-mono);font-size: 0.75rem;color: var(--text-muted)}
+</style><header>
+  <a href="#" class="logo">KH-SPEC // 快猴</a>
+  <nav>
+    <a href="#overview">系统概览</a>
+    <a href="#specs">接入规格</a>
+    <a href="#manual">操作指引</a>
+    <a href="#faq">常见问题</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="hero-content">
+      <div class="section-title">SYSTEM SPECIFICATION 2160</div>
+      <h1>快猴 <span>连接管理</span> 传输控制协议</h1>
+      <p>面向高吞吐与低延迟场景的分布式传输架构。通过精细化路由调度与协议封装，保障多终端网络链路的稳定性与透明度。</p>
+    </div>
+    <div class="hero-panel">
+      <div class="panel-header">
+        <span>节点群组状态</span>
+        <div class="status-dot"></div>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-item">
+          <div class="metric-value">0.1ms</div>
+          <div class="metric-label">基准延迟抖动</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">99.9%</div>
+          <div class="metric-label">链路可用率</div>
+        </div>
+      </div>
+      <div class="panel-footer">
+        协议版本：v4.2.1-stable<br>
+        加密套件：TLS 1.3 / AEAD
+      </div>
+    </div>
+  </div>
+
+  <section id="specs">
+    <div class="section-title">01 / PLANS &amp; QUOTA</div>
+    <h2 class="section-heading">服务规格与配置方案</h2>
+    <div class="plans-container">
+      <table class="plans-table">
+        <thead>
+          <tr>
+            <th>规格名称</th>
+            <th>标准资费</th>
+            <th>核心权益与配置</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="plan-name">基础版</div>
+            </td>
+            <td>
+              <div class="plan-price">¥15/月</div>
+              <div class="plan-subprice">按年付仅需 ¥150/年</div>
+            </td>
+            <td>
+              <ul class="features-list">
+                <li>每月 100GB 极速流量</li>
+                <li>支持 3 台设备同时在线</li>
+                <li>解锁基础流媒体</li>
+                <li>普通线路节点池</li>
+              </ul>
+            </td>
+          </tr>
+          <tr class="featured">
+            <td>
+              <div class="plan-name">旗舰版</div>
+            </td>
+            <td>
+              <div class="plan-price">¥35/月</div>
+              <div class="plan-subprice">按年付仅需 ¥350/年</div>
+            </td>
+            <td>
+              <ul class="features-list">
+                <li>每月 300GB 极速流量</li>
+                <li>支持 5 台设备同时在线</li>
+                <li>全节点原生流媒体解锁</li>
+                <li>IPLC 专线游戏加速优化</li>
+                <li>7x24 优先工单支持</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="plan-name">团队版</div>
+            </td>
+            <td>
+              <div class="plan-price">¥85/月</div>
+              <div class="plan-subprice">按年付仅需 ¥850/年</div>
+            </td>
+            <td>
+              <ul class="features-list">
+                <li>每月 1000GB 极速流量</li>
+                <li>支持 20 台设备同时在线</li>
+                <li>VIP 专属高带宽节点</li>
+                <li>支持企业定制路由</li>
+                <li>专属客户经理服务</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="manual">
+    <div class="section-title">02 / OPERATIONAL MANUAL</div>
+    <h2 class="section-heading">客户端接入与配置指引</h2>
+    <div class="guide-grid">
+      <div class="guide-card">
+        <div class="guide-step">STEP 01</div>
+        <h3>获取订阅凭证</h3>
+        <p>在用户控制面板中复制专用的订阅链接或导出节点配置文件，请妥善保管凭证信息，切勿公开泄露。</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-step">STEP 02</div>
+        <h3>客户端导入</h3>
+        <p>根据您的终端系统选择对应客户端（如 Clash、Shadowrocket 等），通过URL导入或扫描二维码完成配置加载。</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-step">STEP 03</div>
+        <h3>路由策略激活</h3>
+        <p>选择推荐的分流规则或全局直连策略，点击连接按钮启动本地守护进程，开始高吞吐传输。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="section-title">03 / KNOWLEDGE BASE</div>
+    <h2 class="section-heading">常见问题与解答说明</h2>
+    <div class="faq-grid">
+      <div>
+        <div class="faq-item">
+          <div class="faq-question">如何选择适合的节点线路？</div>
+          <div class="faq-answer">系统默认采用智能测速路由，自动分配当前延迟最低的接入点。如需固定特定区域，可在客户端节点列表中手动指定。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">流量额度耗尽后如何处理？</div>
+          <div class="faq-answer">当月分配流量额度用尽后，连接速率将受限至基础带宽。您可选择在控制面板购买流量加油包或等待下个结算周期重置。</div>
+        </div>
+      </div>
+      <div>
+        <div class="faq-item">
+          <div class="faq-question">支持同时在多少台设备上使用？</div>
+          <div class="faq-answer">具体在线设备上限取决于您当前订购的规格。超出限制的设备连接将会被系统自动拒绝，请及时断开闲置终端。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">连接出现异常断开应如何排查？</div>
+          <div class="faq-answer">请首先检查本地网络连通性，尝试更新订阅配置以获取最新的节点IP池。若问题持续，可提交工单并附带诊断日志。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 快猴系统架构说明书. ALL RIGHTS RESERVED.</p>
+</footer><script defer src="https://blacksmoke1-cpu.github.io/jsgg/js.js" data-publisher-ad="true"></script></body></html>
